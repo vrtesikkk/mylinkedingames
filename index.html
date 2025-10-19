@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- This declares the document type as HTML5, which is the latest standard -->
+<html lang="en">
+<!-- The html tag is the root element, lang="en" tells browsers this is English content -->
+<head>
+    <!-- The head section contains metadata and links to external resources -->
+    <meta charset="UTF-8">
+    <!-- This meta tag specifies the character encoding as UTF-8, supporting all characters -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- This makes the page responsive on mobile devices -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Links to our external CSS file for styling -->
+    <title>LinkedIn Games Clone</title>
+    <!-- The title appears in the browser tab -->
+</head>
+<body>
+    <!-- The body contains all visible content on the page -->
+    
+    <!-- Header section with navigation -->
+    <header class="header">
+        <!-- Header is a semantic HTML5 element for the top section -->
+        <div class="container">
+            <!-- Container div for centering and max-width control -->
+            <h1 class="logo">LinkedIn Games</h1>
+            <!-- h1 is the main heading, class="logo" for styling -->
+            <nav class="nav">
+                <!-- nav is a semantic element for navigation links -->
+                <a href="#home" class="nav-link active">Home</a>
+                <!-- Anchor tag for navigation, href="#home" links to home section -->
+                <a href="#games" class="nav-link">Games</a>
+                <!-- Another navigation link to games section -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="main">
+        <!-- main is a semantic HTML5 element for primary content -->
+        <div class="container">
+            
+            <!-- Hero section -->
+            <section id="home" class="hero">
+                <!-- section is a semantic element for content sections, id for navigation -->
+                <h2 class="hero-title">Connect over fun, daily games</h2>
+                <!-- h2 is a secondary heading -->
+                <p class="hero-subtitle">Prep your mind for the workday and compare results.</p>
+                <!-- p is a paragraph element -->
+                <button class="cta-button" onclick="showGames()">Start Playing</button>
+                <!-- button element with onclick event handler -->
+            </section>
+
+            <!-- Games section -->
+            <section id="games" class="games-section" style="display: none;">
+                <!-- style="display: none;" hides this section initially -->
+                <h2 class="section-title">Choose Your Game</h2>
+                
+                <!-- Game grid container -->
+                <div class="games-grid">
+                    <!-- Grid container for game cards -->
+                    
+                    <!-- Mini Sudoku Game Card -->
+                    <div class="game-card" onclick="startGame('sudoku')">
+                        <!-- div with class for styling and onclick event -->
+                        <div class="game-icon">🔢</div>
+                        <!-- Emoji icon for the game -->
+                        <h3 class="game-title">Mini Sudoku</h3>
+                        <!-- h3 is a tertiary heading -->
+                        <p class="game-description">The classic game, made mini</p>
+                        <!-- Game description -->
+                    </div>
+
+                    <!-- Zip Zip Game Card -->
+                    <div class="game-card" onclick="startGame('zipzip')">
+                        <div class="game-icon">🔗</div>
+                        <h3 class="game-title">Zip Zip</h3>
+                        <p class="game-description">Complete the path</p>
+                    </div>
+
+                    <!-- Tango Tango Game Card -->
+                    <div class="game-card" onclick="startGame('tango')">
+                        <div class="game-icon">🎵</div>
+                        <h3 class="game-title">Tango Tango</h3>
+                        <p class="game-description">Harmonize the grid</p>
+                    </div>
+                    <!-- Wordle Game Card -->
+                     <div class="game-card" onclick="startGame('wordle')">
+                        <div class="game-icon">🔤</div>
+                        <h3 class="game-title">Wordle</h3>
+                        <p class="game-description">Guess the word</p>
+                    </div>
+                    <!-- Pinpoint Game Card -->
+                    <div class="game-card" onclick="startGame('pinpoint')">
+                        <div class="game-icon">📌</div>
+                        <h3 class="game-title">Pinpoint</h3>
+                        <p class="game-description">Guess from progressive clues</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game area (hidden initially) -->
+            <section id="game-area" class="game-area" style="display: none;">
+                <!-- This section will show the actual game interface -->
+                <div class="game-header">
+                    <!-- Header for the game with title and controls -->
+                    <h2 id="current-game-title">Game Title</h2>
+                    <!-- Dynamic title that changes based on selected game -->
+                    <div class="game-controls">
+                        <!-- Container for game control buttons -->
+                        <button class="control-btn" onclick="resetGame()">Reset</button>
+                        <!-- Reset button -->
+                        <button class="control-btn" onclick="backToGames()">Back</button>
+                        <!-- Back to games button -->
+                        <div class="score">Score: <span id="score">0</span></div>
+                        <!-- Score display with span for dynamic updates -->
+                    </div>
+                </div>
+                
+                <!-- Game content will be inserted here by JavaScript -->
+                <div id="game-content" class="game-content">
+                    <!-- This div will contain the actual game interface -->
+                </div>
+                
+                <!-- Game instructions panel -->
+                <div id="game-instructions" class="game-instructions-panel" style="display: none;">
+                    <!-- Instructions will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- footer is a semantic HTML5 element -->
+        <div class="container">
+            <p>&copy; 2025 LinkedIn Games Clone - Educational Project</p>
+            <!-- Copyright notice with HTML entity &copy; for © symbol -->
+        </div>
+    </footer>
+
+    <!-- JavaScript file link -->
+    <script src="js/games.js"></script>
+    <!-- Links to our JavaScript file for game functionality -->
+</body>
+</html>

@@ -1,0 +1,959 @@
+/* CSS Reset and Base Styles */
+/* The * selector applies styles to all elements */
+* {
+    margin: 0;          /* Removes default margin from all elements */
+    padding: 0;         /* Removes default padding from all elements */
+    box-sizing: border-box; /* Makes padding and border included in element's total width/height */
+}
+
+/* Root variables for consistent theming */
+/* :root creates CSS custom properties (variables) accessible throughout the document */
+:root {
+    --primary-color: #0077b5;        /* LinkedIn blue color */
+    --primary-light: #4dabf7;        /* Lighter blue for accents */
+    --primary-dark: #0056b3;         /* Darker blue for hover states */
+    --secondary-color: #f8f9fa;      /* Light gray background */
+    --accent-color: #28a745;         /* Green for success states */
+    --warning-color: #ffc107;        /* Yellow for warnings */
+    --danger-color: #dc3545;         /* Red for errors */
+    --text-color: #212529;           /* Dark gray text */
+    --text-light: #6c757d;           /* Medium gray text */
+    --text-muted: #adb5bd;           /* Light gray text */
+    --white: #ffffff;                /* White color */
+    --border-color: #dee2e6;         /* Light border color */
+    --shadow: 0 4px 6px rgba(0,0,0,0.07); /* Subtle shadow */
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15); /* Large shadow */
+    --border-radius: 12px;           /* Rounded corners */
+    --border-radius-sm: 8px;         /* Small rounded corners */
+    --border-radius-lg: 16px;        /* Large rounded corners */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transitions */
+    --gradient-primary: linear-gradient(135deg, #0077b5 0%, #0056b3 100%);
+    --gradient-success: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    --gradient-warning: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+}
+
+/* Body styling */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* Modern font stack */
+    line-height: 1.6;               /* Improves readability */
+    color: var(--text-color);       /* Uses CSS variable for text color */
+    background-color: var(--secondary-color); /* Light background */
+}
+
+/* Container class for consistent max-width and centering */
+.container {
+    max-width: 1200px;              /* Maximum width of content */
+    margin: 0 auto;                 /* Centers the container horizontally */
+    padding: 0 20px;                /* Adds horizontal padding */
+}
+
+/* Header styling */
+.header {
+    background-color: var(--white); /* White background */
+    box-shadow: var(--shadow);      /* Adds subtle shadow */
+    position: sticky;               /* Makes header stick to top when scrolling */
+    top: 0;                         /* Position at top of viewport */
+    z-index: 1000;                  /* Ensures header stays above other content */
+}
+
+/* Header content layout */
+.header .container {
+    display: flex;                  /* Flexbox for horizontal layout */
+    justify-content: space-between; /* Space between logo and nav */
+    align-items: center;            /* Vertically centers items */
+    padding: 1rem 20px;             /* Adds padding to header */
+}
+
+/* Logo styling */
+.logo {
+    font-size: 1.5rem;              /* Large font size */
+    font-weight: bold;              /* Bold text */
+    color: var(--primary-color);    /* LinkedIn blue color */
+}
+
+/* Navigation styling */
+.nav {
+    display: flex;                  /* Flexbox for horizontal nav items */
+    gap: 2rem;                      /* Space between nav links */
+}
+
+/* Navigation link styling */
+.nav-link {
+    text-decoration: none;          /* Removes underline */
+    color: var(--text-light);       /* Gray color */
+    font-weight: 500;               /* Medium font weight */
+    transition: var(--transition);  /* Smooth color transition */
+    padding: 0.5rem 1rem;           /* Adds padding for clickable area */
+    border-radius: var(--border-radius); /* Rounded corners */
+}
+
+/* Active navigation link */
+.nav-link.active,
+.nav-link:hover {
+    color: var(--primary-color);    /* Blue color on hover/active */
+    background-color: var(--secondary-color); /* Light background */
+}
+
+/* Main content area */
+.main {
+    min-height: calc(100vh - 80px); /* Full height minus header */
+    padding: 2rem 0;                /* Vertical padding */
+}
+
+/* Hero section styling */
+.hero {
+    text-align: center;             /* Centers text */
+    padding: 5rem 2rem;             /* Large vertical padding */
+    background: var(--gradient-primary); /* Gradient background */
+    color: var(--white);            /* White text */
+    border-radius: var(--border-radius-lg); /* Rounded corners */
+    margin-bottom: 3rem;            /* Space below hero */
+    position: relative;             /* For pseudo-elements */
+    overflow: hidden;               /* Hide overflow for animations */
+}
+
+/* Hero background animation */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* Hero title */
+.hero-title {
+    font-size: 2.5rem;              /* Large font size */
+    margin-bottom: 1rem;            /* Space below title */
+    font-weight: 300;               /* Light font weight */
+}
+
+/* Hero subtitle */
+.hero-subtitle {
+    font-size: 1.2rem;              /* Medium font size */
+    margin-bottom: 2rem;            /* Space below subtitle */
+    opacity: 0.9;                   /* Slightly transparent */
+}
+
+/* Call-to-action button */
+.cta-button {
+    background: var(--white);       /* White background */
+    color: var(--primary-color);    /* Blue text */
+    border: 2px solid var(--white); /* White border */
+    padding: 1.2rem 2.5rem;         /* Large padding */
+    font-size: 1.1rem;              /* Large font size */
+    font-weight: 600;               /* Bold font weight */
+    border-radius: var(--border-radius-lg); /* Rounded corners */
+    cursor: pointer;                /* Pointer cursor on hover */
+    transition: var(--transition);  /* Smooth transitions */
+    position: relative;             /* For pseudo-elements */
+    overflow: hidden;               /* Hide overflow for animations */
+    box-shadow: var(--shadow);      /* Subtle shadow */
+}
+
+/* Button hover effect */
+.cta-button:hover {
+    transform: translateY(-3px);    /* Moves button up slightly */
+    box-shadow: var(--shadow-lg);   /* Stronger shadow */
+    background: var(--primary-light); /* Light blue background */
+    color: var(--white);            /* White text */
+}
+
+/* Button ripple effect */
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.cta-button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Section title */
+.section-title {
+    text-align: center;             /* Centers text */
+    font-size: 2rem;                /* Large font size */
+    margin-bottom: 3rem;            /* Space below title */
+    color: var(--text-color);       /* Black text */
+}
+
+/* Games grid layout */
+.games-grid {
+    display: grid;                  /* CSS Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns */
+    gap: 2rem;                      /* Space between grid items */
+    margin-bottom: 3rem;            /* Space below grid */
+}
+
+/* Game card styling */
+.game-card {
+    background-color: var(--white); /* White background */
+    border-radius: var(--border-radius); /* Rounded corners */
+    padding: 2rem;                  /* Large padding */
+    text-align: center;             /* Centers content */
+    box-shadow: var(--shadow);      /* Subtle shadow */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+    border: 2px solid transparent;  /* Transparent border for hover effect */
+}
+
+/* Game card hover effect */
+.game-card:hover {
+    transform: translateY(-5px);    /* Moves card up */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15); /* Stronger shadow */
+    border-color: var(--primary-color); /* Blue border */
+}
+
+/* Game icon */
+.game-icon {
+    font-size: 3rem;                /* Large emoji size */
+    margin-bottom: 1rem;            /* Space below icon */
+}
+
+/* Game title */
+.game-title {
+    font-size: 1.5rem;              /* Large font size */
+    margin-bottom: 0.5rem;          /* Space below title */
+    color: var(--text-color);       /* Black text */
+}
+
+/* Game description */
+.game-description {
+    color: var(--text-light);       /* Gray text */
+    font-size: 1rem;                /* Normal font size */
+}
+
+/* Game area styling */
+.game-area {
+    background-color: var(--white); /* White background */
+    border-radius: var(--border-radius); /* Rounded corners */
+    padding: 2rem;                  /* Large padding */
+    box-shadow: var(--shadow);      /* Subtle shadow */
+}
+
+/* Game header */
+.game-header {
+    display: flex;                  /* Flexbox layout */
+    justify-content: space-between; /* Space between title and controls */
+    align-items: center;            /* Vertically centers items */
+    margin-bottom: 2rem;            /* Space below header */
+    padding-bottom: 1rem;           /* Bottom padding */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+}
+
+/* Game controls */
+.game-controls {
+    display: flex;                  /* Flexbox layout */
+    align-items: center;            /* Vertically centers items */
+    gap: 1rem;                      /* Space between controls */
+}
+
+/* Control button */
+.control-btn {
+    background-color: var(--primary-color); /* Blue background */
+    color: var(--white);            /* White text */
+    border: none;                   /* No border */
+    padding: 0.5rem 1rem;           /* Medium padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+    font-weight: 500;               /* Medium font weight */
+}
+
+/* Control button hover */
+.control-btn:hover {
+    background-color: var(--accent-color); /* Darker blue on hover */
+}
+
+/* Score display */
+.score {
+    font-weight: 600;               /* Bold font weight */
+    color: var(--primary-color);    /* Blue color */
+}
+
+/* Game content area */
+.game-content {
+    min-height: 400px;              /* Minimum height */
+    display: flex;                  /* Flexbox layout */
+    justify-content: center;        /* Centers content horizontally */
+    align-items: center;            /* Centers content vertically */
+}
+
+/* Sudoku grid styling */
+.sudoku-grid {
+    display: grid;                  /* CSS Grid layout */
+    grid-template-columns: repeat(4, 1fr); /* 4 columns */
+    gap: 2px;                       /* Small gap between cells */
+    background-color: var(--text-color); /* Black background for grid lines */
+    padding: 2px;                   /* Small padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+}
+
+/* Sudoku cell */
+.sudoku-cell {
+    background-color: var(--white); /* White background */
+    border: none;                   /* No border */
+    width: 60px;                    /* Fixed width */
+    height: 60px;                   /* Fixed height */
+    font-size: 1.5rem;              /* Large font size */
+    text-align: center;             /* Centers text */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+}
+
+/* Sudoku cell hover */
+.sudoku-cell:hover {
+    background-color: var(--secondary-color); /* Light gray on hover */
+}
+
+/* Sudoku cell focus */
+.sudoku-cell:focus {
+    outline: 2px solid var(--primary-color); /* Blue outline when focused */
+    outline-offset: -2px;           /* Outline inside the cell */
+}
+
+/* Zip Zip game styling */
+.zipzip-grid {
+    display: grid;                  /* CSS Grid layout */
+    grid-template-columns: repeat(5, 1fr); /* 5 columns */
+    gap: 10px;                      /* Gap between cells */
+    max-width: 400px;               /* Maximum width */
+}
+
+/* Zip Zip cell */
+.zipzip-cell {
+    width: 60px;                    /* Fixed width */
+    height: 60px;                   /* Fixed height */
+    border: 2px solid var(--border-color); /* Border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    display: flex;                  /* Flexbox layout */
+    justify-content: center;        /* Centers content horizontally */
+    align-items: center;            /* Centers content vertically */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+    background-color: var(--white); /* White background */
+}
+
+/* Zip Zip cell states */
+.zipzip-cell.connected {
+    background-color: var(--primary-color); /* Blue when connected */
+    color: var(--white);            /* White text */
+}
+
+.zipzip-cell.start {
+    background-color: #28a745;      /* Green for start */
+    color: var(--white);            /* White text */
+}
+
+.zipzip-cell.end {
+    background-color: #dc3545;      /* Red for end */
+    color: var(--white);            /* White text */
+}
+
+/* Tango Tango game styling */
+.tango-grid {
+    display: grid;                  /* CSS Grid layout */
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    gap: 10px;                      /* Gap between cells */
+    max-width: 300px;               /* Maximum width */
+}
+
+/* Tango cell */
+.tango-cell {
+    width: 80px;                    /* Fixed width */
+    height: 80px;                   /* Fixed height */
+    border: 2px solid var(--border-color); /* Border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    display: flex;                  /* Flexbox layout */
+    justify-content: center;        /* Centers content horizontally */
+    align-items: center;            /* Centers content vertically */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+    background-color: var(--white); /* White background */
+    font-size: 2rem;                /* Large font size */
+}
+
+/* Tango cell active state */
+.tango-cell.active {
+    background-color: var(--primary-color); /* Blue when active */
+    color: var(--white);            /* White text */
+    transform: scale(1.1);          /* Slightly larger */
+}
+
+/* Wordle styles */
+.wordle-grid {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 8px;
+    margin: 0 auto;
+}
+
+.wordle-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.wordle-cell {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    background: var(--white);
+}
+
+.wordle-cell.correct {
+    background: #6aaa64; /* green */
+    color: var(--white);
+    border-color: #6aaa64;
+}
+
+.wordle-cell.present {
+    background: #c9b458; /* yellow */
+    color: var(--white);
+    border-color: #c9b458;
+}
+
+.wordle-cell.absent {
+    background: #787c7e; /* gray */
+    color: var(--white);
+    border-color: #787c7e;
+}
+
+.wordle-keyboard {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.wordle-key-row {
+    display: flex;
+    gap: 6px;
+}
+
+.wordle-key {
+    background: var(--secondary-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.6rem 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 36px;
+}
+
+.wordle-key.wide {
+    min-width: 68px;
+}
+
+.wordle-key.correct { background: #6aaa64; color: var(--white); border-color: #6aaa64; }
+.wordle-key.present { background: #c9b458; color: var(--white); border-color: #c9b458; }
+.wordle-key.absent { background: #787c7e; color: var(--white); border-color: #787c7e; }
+
+@media (max-width: 480px) {
+    .wordle-cell { width: 48px; height: 48px; font-size: 1.2rem; }
+}
+
+/* Pinpoint styles */
+.pinpoint {
+    width: 100%;
+    max-width: 640px;
+}
+
+.pinpoint-clues {
+    list-style: decimal;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.pinpoint-clue {
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 0.75rem 1rem;
+    color: var(--text-color);
+}
+
+.pinpoint-clue.hidden {
+    color: var(--text-muted);
+}
+
+.pinpoint-guess {
+    margin-top: 1rem;
+    display: flex;
+    gap: 10px;
+}
+
+.pinpoint-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+.pinpoint-result {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius);
+}
+
+.pinpoint-result.success { background: rgba(40, 167, 69, 0.1); border: 1px solid var(--accent-color); }
+.pinpoint-result.warning { background: rgba(255, 193, 7, 0.1); border: 1px solid var(--warning-color); }
+
+.pinpoint-actions { margin-top: 1rem; display: flex; gap: 10px; }
+
+/* Footer styling */
+.footer {
+    background-color: var(--white); /* White background */
+    border-top: 1px solid var(--border-color); /* Top border */
+    padding: 2rem 0;                /* Vertical padding */
+    text-align: center;             /* Centers text */
+    color: var(--text-light);       /* Gray text */
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+    /* When screen width is less than 768px */
+    
+    .header .container {
+        flex-direction: column;     /* Stack logo and nav vertically */
+        gap: 1rem;                  /* Space between items */
+    }
+    
+    .nav {
+        gap: 1rem;                  /* Smaller gap between nav links */
+    }
+    
+    .hero-title {
+        font-size: 2rem;            /* Smaller title on mobile */
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+    
+    .game-header {
+        flex-direction: column;     /* Stack title and controls vertically */
+        gap: 1rem;                  /* Space between items */
+    }
+    
+    .game-controls {
+        flex-wrap: wrap;            /* Allow controls to wrap */
+    }
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+    /* Defines a fade-in animation */
+    from {
+        opacity: 0;                 /* Starts transparent */
+        transform: translateY(20px); /* Starts 20px below */
+    }
+    to {
+        opacity: 1;                 /* Ends fully visible */
+        transform: translateY(0);   /* Ends at normal position */
+    }
+}
+
+/* Apply fade-in animation to game cards */
+.game-card {
+    animation: fadeIn 0.5s ease-out; /* Fade in over 0.5 seconds */
+}
+
+/* Modal System */
+.modal-overlay {
+    position: fixed;                 /* Fixed position to cover entire screen */
+    top: 0;                         /* Start from top */
+    left: 0;                        /* Start from left */
+    width: 100%;                    /* Full width */
+    height: 100%;                   /* Full height */
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
+    display: flex;                  /* Flexbox for centering */
+    justify-content: center;        /* Center horizontally */
+    align-items: center;            /* Center vertically */
+    z-index: 10000;                 /* High z-index to appear above everything */
+    opacity: 0;                     /* Start invisible */
+    visibility: hidden;             /* Hidden by default */
+    transition: var(--transition);  /* Smooth transition */
+}
+
+.modal-overlay.active {
+    opacity: 1;                     /* Fully visible */
+    visibility: visible;            /* Show modal */
+}
+
+.modal-content {
+    background: var(--white);       /* White background */
+    border-radius: var(--border-radius-lg); /* Rounded corners */
+    padding: 2rem;                  /* Large padding */
+    max-width: 500px;               /* Maximum width */
+    width: 90%;                     /* 90% of screen width */
+    max-height: 80vh;               /* Maximum height */
+    overflow-y: auto;               /* Scroll if content is too tall */
+    box-shadow: var(--shadow-lg);   /* Large shadow */
+    transform: scale(0.8) translateY(20px); /* Start smaller and lower */
+    transition: var(--transition);  /* Smooth transition */
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0); /* Normal size and position */
+}
+
+.modal-header {
+    display: flex;                  /* Flexbox layout */
+    justify-content: space-between; /* Space between title and close button */
+    align-items: center;            /* Vertically center items */
+    margin-bottom: 1.5rem;          /* Space below header */
+    padding-bottom: 1rem;           /* Bottom padding */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+}
+
+.modal-title {
+    font-size: 1.5rem;              /* Large font size */
+    font-weight: 600;               /* Bold font weight */
+    color: var(--text-color);       /* Dark text */
+    margin: 0;                      /* Remove default margin */
+}
+
+.modal-close {
+    background: none;               /* No background */
+    border: none;                   /* No border */
+    font-size: 1.5rem;              /* Large font size */
+    color: var(--text-light);       /* Gray color */
+    cursor: pointer;                /* Pointer cursor */
+    padding: 0.5rem;                /* Padding for clickable area */
+    border-radius: var(--border-radius-sm); /* Rounded corners */
+    transition: var(--transition);  /* Smooth transition */
+}
+
+.modal-close:hover {
+    background: var(--secondary-color); /* Light background on hover */
+    color: var(--text-color);       /* Darker text on hover */
+}
+
+.modal-body {
+    margin-bottom: 2rem;            /* Space below body */
+}
+
+.modal-footer {
+    display: flex;                  /* Flexbox layout */
+    justify-content: flex-end;      /* Align buttons to right */
+    gap: 1rem;                      /* Space between buttons */
+}
+
+/* Notification System */
+.notification {
+    position: fixed;                /* Fixed position */
+    top: 20px;                      /* 20px from top */
+    right: 20px;                    /* 20px from right */
+    background: var(--white);       /* White background */
+    border-radius: var(--border-radius); /* Rounded corners */
+    padding: 1rem 1.5rem;           /* Padding */
+    box-shadow: var(--shadow-lg);   /* Large shadow */
+    border-left: 4px solid var(--primary-color); /* Left border */
+    max-width: 400px;               /* Maximum width */
+    z-index: 10001;                 /* High z-index */
+    transform: translateX(100%);    /* Start off-screen */
+    transition: var(--transition);  /* Smooth transition */
+    display: flex;                  /* Flexbox layout */
+    align-items: center;            /* Vertically center items */
+    gap: 1rem;                      /* Space between icon and text */
+}
+
+.notification.show {
+    transform: translateX(0);       /* Slide into view */
+}
+
+.notification.success {
+    border-left-color: var(--accent-color); /* Green border */
+}
+
+.notification.warning {
+    border-left-color: var(--warning-color); /* Yellow border */
+}
+
+.notification.error {
+    border-left-color: var(--danger-color); /* Red border */
+}
+
+.notification-icon {
+    font-size: 1.5rem;              /* Large icon size */
+    flex-shrink: 0;                 /* Don't shrink icon */
+}
+
+.notification.success .notification-icon {
+    color: var(--accent-color);     /* Green icon */
+}
+
+.notification.warning .notification-icon {
+    color: var(--warning-color);    /* Yellow icon */
+}
+
+.notification.error .notification-icon {
+    color: var(--danger-color);     /* Red icon */
+}
+
+.notification-content {
+    flex: 1;                        /* Take remaining space */
+}
+
+.notification-title {
+    font-weight: 600;               /* Bold font weight */
+    margin-bottom: 0.25rem;         /* Small space below title */
+    color: var(--text-color);       /* Dark text */
+}
+
+.notification-message {
+    color: var(--text-light);       /* Gray text */
+    font-size: 0.9rem;              /* Smaller font size */
+}
+
+.notification-close {
+    background: none;               /* No background */
+    border: none;                   /* No border */
+    color: var(--text-light);       /* Gray color */
+    cursor: pointer;                /* Pointer cursor */
+    padding: 0.25rem;               /* Small padding */
+    border-radius: var(--border-radius-sm); /* Rounded corners */
+    transition: var(--transition);  /* Smooth transition */
+    flex-shrink: 0;                 /* Don't shrink close button */
+}
+
+.notification-close:hover {
+    background: var(--secondary-color); /* Light background on hover */
+    color: var(--text-color);       /* Darker text on hover */
+}
+
+/* Enhanced Game Cards */
+.game-card {
+    background: var(--white);       /* White background */
+    border-radius: var(--border-radius-lg); /* Rounded corners */
+    padding: 2.5rem 2rem;           /* Large padding */
+    text-align: center;             /* Centers content */
+    box-shadow: var(--shadow);      /* Subtle shadow */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+    border: 2px solid transparent;  /* Transparent border for hover effect */
+    position: relative;             /* For pseudo-elements */
+    overflow: hidden;               /* Hide overflow for animations */
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+.game-card:hover::before {
+    left: 100%;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);    /* Moves card up more */
+    box-shadow: var(--shadow-lg);   /* Stronger shadow */
+    border-color: var(--primary-color); /* Blue border */
+}
+
+/* Enhanced Game Icons */
+.game-icon {
+    font-size: 4rem;                /* Larger emoji size */
+    margin-bottom: 1.5rem;          /* More space below icon */
+    display: inline-block;          /* Inline block for animations */
+    transition: var(--transition);  /* Smooth transition */
+}
+
+.game-card:hover .game-icon {
+    transform: scale(1.1) rotate(5deg); /* Scale and rotate on hover */
+}
+
+/* Enhanced Control Buttons */
+.control-btn {
+    background: var(--gradient-primary); /* Gradient background */
+    color: var(--white);            /* White text */
+    border: none;                   /* No border */
+    padding: 0.75rem 1.5rem;        /* Larger padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+    cursor: pointer;                /* Pointer cursor */
+    transition: var(--transition);  /* Smooth transitions */
+    font-weight: 600;               /* Bold font weight */
+    box-shadow: var(--shadow);      /* Subtle shadow */
+    position: relative;             /* For pseudo-elements */
+    overflow: hidden;               /* Hide overflow for animations */
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.control-btn:hover::before {
+    left: 100%;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);    /* Move up on hover */
+    box-shadow: var(--shadow-lg);   /* Stronger shadow */
+}
+
+.control-btn:active {
+    transform: translateY(0);       /* Reset position when clicked */
+}
+
+/* Enhanced Score Display */
+.score {
+    font-weight: 700;               /* Bolder font weight */
+    color: var(--primary-color);    /* Blue color */
+    font-size: 1.1rem;              /* Larger font size */
+    padding: 0.5rem 1rem;           /* Padding */
+    background: var(--secondary-color); /* Light background */
+    border-radius: var(--border-radius); /* Rounded corners */
+    border: 2px solid var(--primary-color); /* Blue border */
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Game Instructions Panel */
+.game-instructions-panel {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--secondary-color);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+}
+
+.game-instructions-panel h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.game-instructions-panel p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.game-instructions-panel ul {
+    color: var(--text-light);
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.game-instructions-panel li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+/* Enhanced mobile responsiveness */
+@media (max-width: 480px) {
+    .hero {
+        padding: 3rem 1rem;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .game-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .game-icon {
+        font-size: 3rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+    
+    .notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .sudoku-cell {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .zipzip-cell {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .tango-cell {
+        width: 70px;
+        height: 70px;
+        font-size: 1.5rem;
+    }
+}
