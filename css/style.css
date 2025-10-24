@@ -957,3 +957,259 @@ body {
         font-size: 1.5rem;
     }
 }
+
+/* Snake Game Styles */
+.snake-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.snake-canvas {
+    border: 3px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    background-color: #f0f8ff;
+    box-shadow: var(--shadow-lg);
+    cursor: crosshair;
+}
+
+.snake-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.snake-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 400px;
+    background: var(--secondary-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-color);
+}
+
+.snake-score {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.snake-high-score {
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.snake-speed {
+    font-weight: 600;
+    color: var(--accent-color);
+    font-size: 1rem;
+}
+
+.snake-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.snake-btn {
+    background: var(--gradient-primary);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.snake-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.snake-btn:active {
+    transform: translateY(0);
+}
+
+.snake-btn.secondary {
+    background: var(--secondary-color);
+    color: var(--text-color);
+    border: 2px solid var(--primary-color);
+}
+
+.snake-btn.secondary:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.snake-game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    z-index: 1000;
+    border: 3px solid var(--danger-color);
+}
+
+.snake-game-over h3 {
+    color: var(--danger-color);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.snake-game-over p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.snake-instructions {
+    background: var(--secondary-color);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+    margin-top: 1rem;
+    max-width: 500px;
+}
+
+.snake-instructions h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.snake-instructions p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.snake-instructions ul {
+    color: var(--text-light);
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.snake-instructions li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.snake-keyboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 200px;
+    margin: 1rem auto;
+}
+
+.snake-key {
+    background: var(--secondary-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 0.5rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.snake-key:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.snake-key:active {
+    transform: scale(0.95);
+}
+
+.snake-key.up {
+    grid-column: 2;
+}
+
+.snake-key.left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.snake-key.down {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.snake-key.right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* Snake game responsive design */
+@media (max-width: 768px) {
+    .snake-canvas {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+    
+    .snake-info {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .snake-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .snake-btn {
+        width: 100%;
+    }
+    
+    .snake-keyboard {
+        max-width: 150px;
+    }
+    
+    .snake-key {
+        padding: 0.4rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .snake-canvas {
+        max-width: 300px;
+    }
+    
+    .snake-game {
+        gap: 1rem;
+    }
+    
+    .snake-info {
+        padding: 0.75rem;
+    }
+    
+    .snake-instructions {
+        padding: 1rem;
+    }
+}

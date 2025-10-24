@@ -242,6 +242,9 @@ function startGame(gameType) {
         case 'pinpoint':
             initPinpoint();
             break;
+        case 'snake':
+            initSnake();
+            break;
         default:
             console.error('Unknown game type:', gameType);
     }
@@ -1012,6 +1015,9 @@ function resetGame() {
             case 'pinpoint':
                 initPinpoint();
                 break;
+            case 'snake':
+                initSnake();
+                break;
         }
         
         // Reset score
@@ -1436,4 +1442,374 @@ function revealNextClue() {
             ]
         });
     }
+}
+
+// =============================
+// Snake Game Implementation
+// =============================
+
+// Snake game state
+let snakeState = {
+    canvas: null,
+    ctx: null,
+    snake: [],
+    food: null,
+    direction: 'right',
+    nextDirection: 'right',
+    gameRunning: false,
+    gameSpeed: 150,
+    score: 0,
+    highScore: 0,
+    gameLoop: null
+};
+
+// Initialize Snake game
+function initSnake() {
+    if (elements.gameTitle) {
+        elements.gameTitle.textContent = 'Snake';
+    }
+    
+    // Load high score from localStorage
+    snakeState.highScore = parseInt(localStorage.getItem('snakeHighScore') || '0');
+    
+    // Reset game state
+    snakeState.score = 0;
+    snakeState.direction = 'right';
+    snakeState.nextDirection = 'right';
+    snakeState.gameRunning = false;
+    snakeState.snake = [{ x: 10, y: 10 }];
+    snakeState.food = null;
+    
+    renderSnake();
+    
+    // Add keyboard event listener
+    if (!window._snakeKeyHandler) {
+        window._snakeKeyHandler = (e) => {
+            if (currentGame !== 'snake') return;
+            handleSnakeKey(e);
+        };
+        document.addEventListener('keydown', window._snakeKeyHandler);
+    }
+}
+
+// Render Snake game interface
+function renderSnake() {
+    if (!elements.gameContent) return;
+    
+    let html = '<div class="snake-game">';
+    
+    // Game canvas
+    html += '<canvas id="snakeCanvas" class="snake-canvas" width="400" height="400"></canvas>';
+    
+    // Game info
+    html += '<div class="snake-info">';
+    html += `<div class="snake-score">Score: <span id="snakeScore">0</span></div>`;
+    html += `<div class="snake-high-score">High Score: ${snakeState.highScore}</div>`;
+    html += `<div class="snake-speed">Speed: ${Math.round(1000 / snakeState.gameSpeed)}</div>`;
+    html += '</div>';
+    
+    // Control buttons
+    html += '<div class="snake-buttons">';
+    html += '<button class="snake-btn" onclick="startSnakeGame()">Start Game</button>';
+    html += '<button class="snake-btn secondary" onclick="pauseSnakeGame()">Pause</button>';
+    html += '<button class="snake-btn secondary" onclick="resetSnakeGame()">Reset</button>';
+    html += '</div>';
+    
+    // Virtual keyboard for mobile
+    html += '<div class="snake-keyboard">';
+    html += '<div class="snake-key up" onclick="changeSnakeDirection(\'up\')">↑</div>';
+    html += '<div class="snake-key left" onclick="changeSnakeDirection(\'left\')">←</div>';
+    html += '<div class="snake-key down" onclick="changeSnakeDirection(\'down\')">↓</div>';
+    html += '<div class="snake-key right" onclick="changeSnakeDirection(\'right\')">→</div>';
+    html += '</div>';
+    
+    // Instructions
+    html += '<div class="snake-instructions">';
+    html += '<h3>How to Play:</h3>';
+    html += '<p>Use arrow keys or the virtual keyboard to control the snake.</p>';
+    html += '<ul>';
+    html += '<li>Eat the red food to grow and increase your score</li>';
+    html += '<li>Avoid hitting the walls or your own tail</li>';
+    html += '<li>The game gets faster as you progress</li>';
+    html += '<li>Press Space to pause/resume the game</li>';
+    html += '</ul>';
+    html += '</div>';
+    
+    html += '</div>';
+    
+    elements.gameContent.innerHTML = html;
+    
+    // Initialize canvas
+    snakeState.canvas = document.getElementById('snakeCanvas');
+    if (snakeState.canvas) {
+        snakeState.ctx = snakeState.canvas.getContext('2d');
+        drawSnakeGame();
+    }
+}
+
+// Handle keyboard input for Snake
+function handleSnakeKey(e) {
+    if (!snakeState.gameRunning) return;
+    
+    switch(e.key) {
+        case 'ArrowUp':
+        case 'w':
+        case 'W':
+            e.preventDefault();
+            changeSnakeDirection('up');
+            break;
+        case 'ArrowDown':
+        case 's':
+        case 'S':
+            e.preventDefault();
+            changeSnakeDirection('down');
+            break;
+        case 'ArrowLeft':
+        case 'a':
+        case 'A':
+            e.preventDefault();
+            changeSnakeDirection('left');
+            break;
+        case 'ArrowRight':
+        case 'd':
+        case 'D':
+            e.preventDefault();
+            changeSnakeDirection('right');
+            break;
+        case ' ':
+            e.preventDefault();
+            pauseSnakeGame();
+            break;
+    }
+}
+
+// Change snake direction
+function changeSnakeDirection(newDirection) {
+    if (!snakeState.gameRunning) return;
+    
+    // Prevent snake from going backwards
+    const opposites = {
+        'up': 'down',
+        'down': 'up',
+        'left': 'right',
+        'right': 'left'
+    };
+    
+    if (opposites[newDirection] !== snakeState.direction) {
+        snakeState.nextDirection = newDirection;
+    }
+}
+
+// Start Snake game
+function startSnakeGame() {
+    if (snakeState.gameRunning) return;
+    
+    snakeState.gameRunning = true;
+    snakeState.direction = 'right';
+    snakeState.nextDirection = 'right';
+    
+    // Generate initial food
+    generateSnakeFood();
+    
+    // Start game loop
+    snakeState.gameLoop = setInterval(gameLoop, snakeState.gameSpeed);
+    
+    showNotification('Game Started!', 'Use arrow keys to control the snake!', 'info', 2000);
+}
+
+// Pause Snake game
+function pauseSnakeGame() {
+    if (!snakeState.gameRunning) return;
+    
+    snakeState.gameRunning = false;
+    clearInterval(snakeState.gameLoop);
+    showNotification('Game Paused', 'Press Start to resume', 'warning', 2000);
+}
+
+// Reset Snake game
+function resetSnakeGame() {
+    snakeState.gameRunning = false;
+    clearInterval(snakeState.gameLoop);
+    
+    snakeState.snake = [{ x: 10, y: 10 }];
+    snakeState.direction = 'right';
+    snakeState.nextDirection = 'right';
+    snakeState.score = 0;
+    snakeState.gameSpeed = 150;
+    
+    updateSnakeScore();
+    generateSnakeFood();
+    drawSnakeGame();
+    
+    showNotification('Game Reset', 'Ready to start a new game!', 'info', 2000);
+}
+
+// Main game loop
+function gameLoop() {
+    if (!snakeState.gameRunning) return;
+    
+    // Update direction
+    snakeState.direction = snakeState.nextDirection;
+    
+    // Move snake
+    const head = { ...snakeState.snake[0] };
+    
+    switch(snakeState.direction) {
+        case 'up':
+            head.y -= 1;
+            break;
+        case 'down':
+            head.y += 1;
+            break;
+        case 'left':
+            head.x -= 1;
+            break;
+        case 'right':
+            head.x += 1;
+            break;
+    }
+    
+    // Check wall collision
+    if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20) {
+        gameOver();
+        return;
+    }
+    
+    // Check self collision
+    if (snakeState.snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+        gameOver();
+        return;
+    }
+    
+    snakeState.snake.unshift(head);
+    
+    // Check food collision
+    if (snakeState.food && head.x === snakeState.food.x && head.y === snakeState.food.y) {
+        snakeState.score += 10;
+        updateSnakeScore();
+        generateSnakeFood();
+        
+        // Increase speed slightly
+        if (snakeState.gameSpeed > 80) {
+            snakeState.gameSpeed -= 2;
+            clearInterval(snakeState.gameLoop);
+            snakeState.gameLoop = setInterval(gameLoop, snakeState.gameSpeed);
+        }
+        
+        showNotification('Food Eaten!', `+10 points! Score: ${snakeState.score}`, 'success', 1000);
+    } else {
+        snakeState.snake.pop();
+    }
+    
+    drawSnakeGame();
+}
+
+// Generate food at random position
+function generateSnakeFood() {
+    let food;
+    do {
+        food = {
+            x: Math.floor(Math.random() * 20),
+            y: Math.floor(Math.random() * 20)
+        };
+    } while (snakeState.snake.some(segment => segment.x === food.x && segment.y === food.y));
+    
+    snakeState.food = food;
+}
+
+// Draw the game
+function drawSnakeGame() {
+    if (!snakeState.ctx || !snakeState.canvas) return;
+    
+    const ctx = snakeState.ctx;
+    const canvas = snakeState.canvas;
+    
+    // Clear canvas
+    ctx.fillStyle = '#f0f8ff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw grid
+    ctx.strokeStyle = '#e0e0e0';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 20; i++) {
+        const pos = i * 20;
+        ctx.beginPath();
+        ctx.moveTo(pos, 0);
+        ctx.lineTo(pos, canvas.height);
+        ctx.moveTo(0, pos);
+        ctx.lineTo(canvas.width, pos);
+        ctx.stroke();
+    }
+    
+    // Draw snake
+    snakeState.snake.forEach((segment, index) => {
+        ctx.fillStyle = index === 0 ? '#2e7d32' : '#4caf50'; // Head is darker
+        ctx.fillRect(segment.x * 20 + 1, segment.y * 20 + 1, 18, 18);
+        
+        // Add border to snake segments
+        ctx.strokeStyle = '#1b5e20';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(segment.x * 20 + 1, segment.y * 20 + 1, 18, 18);
+    });
+    
+    // Draw food
+    if (snakeState.food) {
+        ctx.fillStyle = '#f44336';
+        ctx.fillRect(snakeState.food.x * 20 + 1, snakeState.food.y * 20 + 1, 18, 18);
+        
+        // Add border to food
+        ctx.strokeStyle = '#d32f2f';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(snakeState.food.x * 20 + 1, snakeState.food.y * 20 + 1, 18, 18);
+    }
+}
+
+// Update score display
+function updateSnakeScore() {
+    const scoreElement = document.getElementById('snakeScore');
+    if (scoreElement) {
+        scoreElement.textContent = snakeState.score;
+    }
+    
+    // Update global score
+    gameScore = snakeState.score;
+    updateScore();
+}
+
+// Game over
+function gameOver() {
+    snakeState.gameRunning = false;
+    clearInterval(snakeState.gameLoop);
+    
+    // Update high score
+    if (snakeState.score > snakeState.highScore) {
+        snakeState.highScore = snakeState.score;
+        localStorage.setItem('snakeHighScore', snakeState.highScore.toString());
+        showNotification('New High Score!', `Congratulations! New high score: ${snakeState.highScore}`, 'success', 3000);
+    }
+    
+    // Show game over modal
+    showModal({
+        title: '🐍 Game Over!',
+        message: `Final Score: ${snakeState.score}`,
+        details: `High Score: ${snakeState.highScore}`,
+        type: 'warning',
+        buttons: [
+            {
+                text: 'Play Again',
+                primary: true,
+                action: () => {
+                    closeModal();
+                    resetSnakeGame();
+                }
+            },
+            {
+                text: 'Back to Games',
+                action: () => {
+                    closeModal();
+                    backToGames();
+                }
+            }
+        ]
+    });
 }
