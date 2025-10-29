@@ -10,7 +10,7 @@
     <!-- This makes the page responsive on mobile devices -->
     <link rel="stylesheet" href="css/style.css">
     <!-- Links to our external CSS file for styling -->
-    <title>LinkedIn Games Clone</title>
+    <title>Simple Games</title>
     <!-- The title appears in the browser tab -->
 </head>
 <body>
@@ -21,9 +21,11 @@
         <!-- Header is a semantic HTML5 element for the top section -->
         <div class="container">
             <!-- Container div for centering and max-width control -->
-            <h1 class="logo">LinkedIn Games</h1>
+            <h1 class="logo">Simple Games</h1>
             <!-- h1 is the main heading, class="logo" for styling -->
             <nav class="nav">
+                <button id="themeToggle" aria-label="Toggle dark mode">🌓</button>
+                <!-- button element for toggling dark mode -->  
                 <!-- nav is a semantic element for navigation links -->
                 <a href="#home" class="nav-link active">Home</a>
                 <!-- Anchor tag for navigation, href="#home" links to home section -->
@@ -67,6 +69,12 @@
                         <!-- h3 is a tertiary heading -->
                         <p class="game-description">The classic game, made mini</p>
                         <!-- Game description -->
+                    </div>
+
+                    <div class="game-card" onclick="startGame('numberrecall')">
+                        <div class="game-icon">🧠</div>
+                        <h3 class="game-title">Number Recall</h3>
+                        <p class="game-description">Recall numbers in order</p>
                     </div>
 
                     <!-- Zip Zip Game Card -->
@@ -139,7 +147,7 @@
     <footer class="footer">
         <!-- footer is a semantic HTML5 element -->
         <div class="container">
-            <p>&copy; 2025 LinkedIn Games Clone - Educational Project</p>
+            <p>&copy; 2025 Simple Games - Educational Project</p>
             <!-- Copyright notice with HTML entity &copy; for © symbol -->
         </div>
     </footer>

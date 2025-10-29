@@ -32,6 +32,14 @@
     --gradient-warning: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
 }
 
+/* Dark mode variables */
+:root.dark {
+    --primary-color: #4dabf7;
+    --primary-light: #0077b5;
+    --primary-dark: #0056b3;
+    --secondary-color: #212529;
+    --accent-color: #28a745;
+}
 /* Body styling */
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* Modern font stack */
@@ -328,6 +336,61 @@ body {
 .sudoku-cell:focus {
     outline: 2px solid var(--primary-color); /* Blue outline when focused */
     outline-offset: -2px;           /* Outline inside the cell */
+}
+
+/* Number Recall game styling */
+.number-recall-grid {
+    display: grid;                  /* CSS Grid layout */
+    grid-template-columns: repeat(10, 1fr); /* 10 columns */
+    gap: 10px;                      /* Gap between cells */
+    max-width: 400px;               /* Maximum width */
+}
+
+/* Number Recall cell */
+.number-recall-cell {
+    width: 60px;                    /* Fixed width */
+    height: 60px;                   /* Fixed height */
+    border: 2px solid var(--border-color); /* Border */
+    border-radius: var(--border-radius); /* Rounded corners */
+}
+
+/* Number Recall cell hover */
+.number-recall-cell:hover {
+    background-color: var(--secondary-color); /* Light gray on hover */
+}
+
+/* Number Recall cell focus */
+
+/* Number Recall cell focus */
+.number-recall-cell:focus {
+    outline: 2px solid var(--primary-color); /* Blue outline when focused */
+    outline-offset: -2px;           /* Outline inside the cell */
+}
+
+/* Number Recall cell active state */
+.number-recall-cell.active {
+    background-color: var(--primary-color); /* Blue when active */
+    color: var(--white);            /* White text */
+}
+
+/* Number Recall cell correct state */
+.number-recall-cell.correct {
+    background-color: var(--primary-color); /* Blue when correct */
+    color: var(--white);            /* White text */
+}
+
+/* Number Recall cell incorrect state */
+
+/* Number Recall cell incorrect state */
+.number-recall-cell.incorrect {
+    background-color: var(--danger-color); /* Red when incorrect */
+    color: var(--white);            /* White text */
+}
+
+/* Number Recall cell correct state */
+.number-recall-cell.correct {
+    background-color: var(--primary-color); /* Blue when correct */
+    color: var(--white);            /* White text */
 }
 
 /* Zip Zip game styling */
@@ -1131,7 +1194,8 @@ body {
     color: var(--text-color);
     cursor: pointer;
     transition: var(--transition);
-    user-select: none;
+    -webkit-user-select: none; /* For Safari */
+    user-select: none; /* For other browsers */
 }
 
 .snake-key:hover {

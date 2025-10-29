@@ -111,11 +111,18 @@ document.addEventListener('DOMContentLoaded', function() {
     // Cache DOM elements for better performance
     cacheElements();
     
-    // Initialize the home view
-    showHome();
+    // Initialize view based on URL hash
+    handleRoute();
     
     // Add event listeners for navigation
     setupNavigation();
+
+    // Handle browser navigation (back/forward)
+    window.addEventListener('popstate', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+
+    // Initialize theme toggle and apply saved/system preference
+    toggleDarkMode();
 });
 
 // Cache frequently used DOM elements
@@ -129,6 +136,40 @@ function cacheElements() {
     elements.scoreDisplay = document.getElementById('score');
 }
 
+// Handle current route based on URL hash
+function handleRoute() {
+    const hash = window.location.hash.replace('#', '') || 'home';
+    if (hash === 'games') {
+        showGames();
+    } else {
+        showHome();
+    }
+}
+function toggleDarkMode() {
+    const THEME_KEY = 'simplegames-theme';
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem(THEME_KEY);
+    const initialDark = saved ? saved === 'dark' : isDark;
+    const setIcon = () => {
+        if (btn) btn.textContent = root.classList.contains('dark') ? '🌞' : '🌙';
+    };
+    // Apply initial theme state before setting icon
+    root.classList.toggle('dark', initialDark);
+    setIcon();
+
+    if (btn) {
+        btn.addEventListener('click', () => {
+            const enabled = !root.classList.contains('dark');
+            root.classList.toggle('dark', enabled);
+            localStorage.setItem(THEME_KEY, enabled ? 'dark' : 'light');
+            setIcon();
+        });
+    }
+}
+
+
 // Setup navigation event listeners
 function setupNavigation() {
     // Add click event listeners to navigation links
@@ -139,7 +180,7 @@ function setupNavigation() {
         link.addEventListener('click', function(e) {
             // Prevent default link behavior
             e.preventDefault();
-            
+
             // Get the target section from the href attribute
             const target = this.getAttribute('href').substring(1);
             
@@ -151,6 +192,13 @@ function setupNavigation() {
                 showHome();
             } else if (target === 'games') {
                 showGames();
+            }
+
+            // Push new state to history with hash for proper back behavior
+            if (target === 'home' || target === 'games') {
+                if (window.location.hash !== `#${target}`) {
+                    history.pushState({ section: target }, '', `#${target}`);
+                }
             }
         });
     });
@@ -179,6 +227,11 @@ function showHome() {
     
     // Reset game state
     resetGameState();
+
+    // Keep URL in sync
+    if (window.location.hash !== '#home') {
+        history.pushState({ section: 'home' }, '', '#home');
+    }
 }
 
 // Show games section
@@ -189,6 +242,11 @@ function showGames() {
     // Show games section
     if (elements.gamesSection) {
         elements.gamesSection.style.display = 'block';
+    }
+
+    // Keep URL in sync
+    if (window.location.hash !== '#games') {
+        history.pushState({ section: 'games' }, '', '#games');
     }
 }
 
@@ -244,6 +302,9 @@ function startGame(gameType) {
             break;
         case 'snake':
             initSnake();
+            break;
+        case 'numberrecall':
+            initNumberRecall();
             break;
         default:
             console.error('Unknown game type:', gameType);
@@ -1018,6 +1079,9 @@ function resetGame() {
             case 'snake':
                 initSnake();
                 break;
+            case 'numberrecall':
+                initNumberRecall();
+                break;
         }
         
         // Reset score
@@ -1490,6 +1554,139 @@ function initSnake() {
         };
         document.addEventListener('keydown', window._snakeKeyHandler);
     }
+}
+
+// =============================
+// Number Recall Game
+// =============================
+
+let numberRecallState = {
+    level: 1,
+    lives: 3,
+    sequence: '',
+    revealMs: 800,
+    inputEnabled: false,
+    revealTimeout: null
+};
+
+function initNumberRecall() {
+    if (elements.gameTitle) {
+        elements.gameTitle.textContent = 'Number Recall';
+    }
+    numberRecallState.level = 1;
+    numberRecallState.lives = 3;
+    numberRecallState.sequence = '';
+    numberRecallState.revealMs = 800;
+    numberRecallState.inputEnabled = false;
+    clearTimeout(numberRecallState.revealTimeout);
+    renderNumberRecall();
+    startNumberRecallRound();
+}
+
+function renderNumberRecall() {
+    if (!elements.gameContent) return;
+    const html = [
+        '<div class="nr-container">',
+        '  <div class="nr-status">',
+        `    <span>Level: <strong id="nr-level">${numberRecallState.level}</strong></span>`,
+        `    <span style="margin-left: 1rem;">Lives: <strong id="nr-lives">${numberRecallState.lives}</strong></span>`,
+        '  </div>',
+        '  <div id="nr-sequence" class="nr-sequence" style="font-size:2rem; letter-spacing:0.2rem; margin: 1rem 0; min-height: 2.5rem;"></div>',
+        '  <div class="nr-input-row" style="display:flex; gap:0.5rem; align-items:center;">',
+        '    <input id="nr-input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter the sequence"',
+        '      style="flex:1; padding:0.6rem 0.8rem; border:1px solid var(--border-color); border-radius: var(--border-radius);">',
+        '    <button id="nr-submit" class="control-btn">Submit</button>',
+        '  </div>',
+        '</div>'
+    ].join('');
+    elements.gameContent.innerHTML = html;
+
+    const input = document.getElementById('nr-input');
+    const submit = document.getElementById('nr-submit');
+    if (submit) {
+        submit.addEventListener('click', submitNumberRecallAnswer);
+    }
+    if (input) {
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                submitNumberRecallAnswer();
+            }
+        });
+    }
+}
+
+function startNumberRecallRound() {
+    // Generate sequence of current level length
+    numberRecallState.sequence = generateNumberSequence(numberRecallState.level);
+    numberRecallState.inputEnabled = false;
+
+    // Show sequence
+    const seqEl = document.getElementById('nr-sequence');
+    const input = document.getElementById('nr-input');
+    if (seqEl) seqEl.textContent = numberRecallState.sequence;
+    if (input) {
+        input.value = '';
+        input.disabled = true;
+    }
+
+    clearTimeout(numberRecallState.revealTimeout);
+    numberRecallState.revealTimeout = setTimeout(() => {
+        // Hide sequence, enable input
+        if (seqEl) seqEl.textContent = '•'.repeat(numberRecallState.sequence.length);
+        numberRecallState.inputEnabled = true;
+        if (input) {
+            input.disabled = false;
+            input.focus();
+        }
+    }, Math.max(600, numberRecallState.level * numberRecallState.revealMs));
+}
+
+function generateNumberSequence(len) {
+    let out = '';
+    for (let i = 0; i < len; i++) {
+        out += Math.floor(Math.random() * 10).toString();
+    }
+    return out;
+}
+
+function submitNumberRecallAnswer() {
+    if (!numberRecallState.inputEnabled) return;
+    const input = document.getElementById('nr-input');
+    const val = (input && input.value ? input.value.trim() : '');
+
+    if (val === numberRecallState.sequence) {
+        // Correct
+        const gain = 10 * numberRecallState.level;
+        gameScore += gain;
+        updateScore();
+        showNotification('Correct!', `+${gain} points`, 'success', 1000);
+        numberRecallState.level += 1;
+        updateNumberRecallHud();
+        startNumberRecallRound();
+    } else {
+        // Incorrect
+        numberRecallState.lives -= 1;
+        updateNumberRecallHud();
+        showModal({
+            title: 'Incorrect',
+            message: `You entered ${val || '(empty)'} but the sequence was ${numberRecallState.sequence}.`,
+            type: 'warning',
+            buttons: [
+                { text: 'Try Again', primary: true, action: () => { closeModal(); startNumberRecallRound(); } },
+                { text: 'Back to Games', action: () => { closeModal(); backToGames(); } }
+            ]
+        });
+        if (numberRecallState.lives <= 0) {
+            setTimeout(() => showGameComplete('Number Recall'), 200);
+        }
+    }
+}
+
+function updateNumberRecallHud() {
+    const lvl = document.getElementById('nr-level');
+    const lives = document.getElementById('nr-lives');
+    if (lvl) lvl.textContent = String(numberRecallState.level);
+    if (lives) lives.textContent = String(numberRecallState.lives);
 }
 
 // Render Snake game interface
